@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnterpriseTrack | Smart Logistics Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#10253b;--navy:#0b1d30;--blue:#2463eb;--cyan:#55d6d0;--muted:#718096;--line:#e7edf3;--bg:#f5f8fb;--white:#fff;--green:#15966a;--amber:#c47b16;--red:#d44d54}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--bg)}h1,h2,h3,.brand{font-family:Manrope,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.topbar{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:900}
+.brand{font-weight:800;letter-spacing:-.8px;font-size:21px;color:var(--navy);display:flex;align-items:center;gap:10px}.brandmark{height:34px;width:34px;border-radius:10px;background:linear-gradient(135deg,#2463eb,#55d6d0);display:grid;place-items:center;color:white;font-weight:800}
+.nav{display:flex;gap:27px;align-items:center}.nav a{color:#526477;text-decoration:none;font-size:13px;font-weight:600}.nav a:hover{color:var(--blue)}.nav .nav-cta{background:var(--blue);color:white;padding:11px 17px;border-radius:8px}
+.hero{min-height:610px;color:white;display:flex;align-items:center;padding:80px 8%;position:relative;background:linear-gradient(90deg,rgba(5,19,33,.92),rgba(5,19,33,.68) 48%,rgba(5,19,33,.22)),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-inner{max-width:720px}.eyebrow{color:#76e2d9;text-transform:uppercase;letter-spacing:2.6px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.07;letter-spacing:-2.8px;margin:19px 0}.hero p{font-size:17px;line-height:1.75;color:#d3dce5;max-width:570px}.actions{display:flex;gap:12px;margin-top:31px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:13px 19px;font-weight:700;font-size:13px}.btn-primary{background:var(--cyan);color:#092238}.btn-outline{background:transparent;border:1px solid #ffffff80;color:white}.hero-note{margin-top:55px;color:#c5d0db;font-size:12px;display:flex;gap:22px;flex-wrap:wrap}.hero-note span:before{content:'✓';color:var(--cyan);margin-right:8px}
+.section{padding:65px 7%}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section h2{font-size:29px;margin:8px 0}.section-sub{color:var(--muted);font-size:14px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:#fff;border:1px solid var(--line);padding:24px;border-radius:13px}.feature-icon{width:42px;height:42px;border-radius:11px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-size:20px}.feature h3{margin:17px 0 7px;font-size:16px}.feature p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.footer{background:var(--navy);color:#aebdca;padding:25px 7%;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.app-shell{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 72px)}.sidebar{background:var(--navy);color:#c5d1dc;padding:25px 15px}.side-label{font-size:10px;letter-spacing:1.6px;color:#8193a5;margin:15px 12px}.side-link{width:100%;border:0;background:none;color:#c5d1dc;text-align:left;padding:12px;border-radius:8px;margin:3px 0;font-size:13px;display:flex;gap:11px;align-items:center}.side-link.active,.side-link:hover{background:#1a3652;color:#fff}.side-link b{font-size:17px;width:19px;text-align:center}.side-foot{margin:45px 10px 0;border-top:1px solid #294158;padding-top:17px;font-size:11px;color:#8da0b2;line-height:1.6}
+.main{padding:30px 3.5%;min-width:0}.page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.page-head h1{font-size:25px;margin:0 0 5px}.page-head p{margin:0;color:var(--muted);font-size:13px}.live-pill{background:#e8f7f1;color:#16815e;padding:8px 12px;border-radius:20px;font-size:11px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:12px}.stat{padding:18px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font:800 27px Manrope;margin-top:9px}.stat em{font-style:normal;font-size:11px;color:var(--green)}.panel{padding:20px;margin-bottom:17px}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}.panel-title h3{margin:0;font-size:15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#8795a4;padding:11px;border-bottom:1px solid var(--line)}td{padding:13px 11px;border-bottom:1px solid #f0f3f6;font-size:12px}tr:last-child td{border-bottom:0}.status{font-size:10px;font-weight:700;padding:5px 9px;border-radius:20px;display:inline-block}.status.In-transit{background:#eaf1ff;color:#275ec5}.status.Delivered,.status.Healthy{background:#e8f7f1;color:#16815e}.status.Delayed,.status.Reorder,.status.Attention{background:#fff3e5;color:#b36c0b}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{border:1px solid var(--line);background:#fff;border-radius:7px;padding:10px 11px;font-size:12px;min-width:150px}.small-btn{border:0;background:var(--blue);color:white;border-radius:7px;padding:10px 13px;font-size:11px;font-weight:700}.muted-btn{background:#eef3f8;color:#3e5368}.mapbox{height:470px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}#map{height:100%;width:100%}.map-note{font-size:11px;color:var(--muted);margin-top:10px}.two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.vehicle-list{display:grid;gap:10px}.vehicle{border:1px solid var(--line);border-radius:9px;padding:12px;display:flex;justify-content:space-between;gap:10px}.vehicle strong{font-size:12px}.vehicle small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.empty{color:var(--muted);font-size:13px;padding:22px;text-align:center}.toast{position:fixed;right:20px;bottom:20px;background:#10253b;color:#fff;padding:13px 17px;border-radius:9px;font-size:12px;z-index:2000;box-shadow:0 8px 30px #0002}
+@media(max-width:850px){.nav{gap:12px}.nav a:not(.nav-cta){display:none}.app-shell{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;padding:8px;position:sticky;top:72px;z-index:800}.side-label,.side-foot{display:none}.side-link{white-space:nowrap;width:auto;margin:0 3px;padding:10px}.main{padding:22px 4%}.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.hero{min-height:540px}.feature-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.feature-grid{grid-template-columns:1fr}.hero{padding:60px 7%}.hero h1{letter-spacing:-1.5px}.section{padding:45px 6%}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><span class="brandmark">E</span> EnterpriseTrack</div>
+ <nav class="nav"><a href="#" onclick="showHome();return false">Home</a><a href="#features" onclick="showHome();return false">Platform</a><a href="#" onclick="openApp('tracking');return false">Live tracking</a><a href="#" onclick="openApp('shipments');return false">Shipments</a><a class="nav-cta" href="#" onclick="openApp('overview');return false">Open dashboard ↗</a></nav>
+</header>
+<section id="home">
+ <div class="hero"><div class="hero-inner">
+  <div class="eyebrow">Industrial logistics • operations platform</div>
+  <h1>Move smarter.<br>Deliver with confidence.</h1>
+  <p>A single operations workspace to monitor shipments, coordinate your fleet and keep inventory moving — built for connected industrial businesses.</p>
+  <div class="actions"><button class="btn btn-primary" onclick="openApp('overview')">Explore dashboard&nbsp; →</button><button class="btn btn-outline" onclick="openApp('tracking')">View live tracking</button></div>
+  <div class="hero-note"><span>Shipment visibility</span><span>Fleet monitoring</span><span>Inventory control</span></div>
+ </div></div>
+ <div class="section" id="features"><div class="section-head"><div><div class="eyebrow" style="color:#2463eb">One connected workspace</div><h2>Operations, in control.</h2><div class="section-sub">Simple tools for the everyday movement of goods.</div></div></div>
+ <div class="feature-grid">
+  <div class="feature"><div class="feature-icon">▣</div><h3>Shipment management</h3><p>Create consignments, search delivery records and update shipment status from one place.</p></div>
+  <div class="feature"><div class="feature-icon">⌖</div><h3>Fleet visibility</h3><p>View vehicle positions on a map and monitor driver and route information.</p></div>
+  <div class="feature"><div class="feature-icon">▤</div><h3>Inventory awareness</h3><p>Track available stock and identify items that have reached reorder levels.</p></div>
+ </div></div>
+ <footer class="footer"><span>© 2026 EnterpriseTrack · Demonstration project</span><span>Built with FastAPI · SQLite · WebSockets · Leaflet</span></footer>
+</section>
+<section id="application" class="hidden">
+ <div class="app-shell">
+  <aside class="sidebar">
+   <div class="side-label">WORKSPACE</div>
+   <button class="side-link active" data-page="overview" onclick="openApp('overview')"><b>⌂</b> Overview</button>
+   <button class="side-link" data-page="shipments" onclick="openApp('shipments')"><b>▣</b> Shipments</button>
+   <button class="side-link" data-page="tracking" onclick="openApp('tracking')"><b>⌖</b> Live tracking</button>
+   <button class="side-link" data-page="inventory" onclick="openApp('inventory')"><b>▤</b> Inventory</button>
+   <button class="side-link" data-page="fleet" onclick="openApp('fleet')"><b>▰</b> Fleet & drivers</button>
+   <div class="side-foot">ENTERPRISETRACK DEMO<br>Industrial operations workspace<br><br><span style="color:#55d6d0">●</span> API connected</div>
+  </aside>
+  <main class="main">
+   <div class="page-head"><div><h1 id="pageTitle">Operations overview</h1><p id="pageDesc">A live snapshot of your logistics operations.</p></div><span class="live-pill">● SYSTEM ONLINE</span></div>
+   <div id="overviewPage">
+    <div class="stats">
+     <div class="stat"><small>Total shipments</small><strong id="totalShip">—</strong><em>● Recorded in system</em></div>
+     <div class="stat"><small>In transit</small><strong id="transitShip">—</strong><em>● Currently moving</em></div>
+     <div class="stat"><small>Delivered</small><strong id="deliveredShip">—</strong><em>● Completed shipments</em></div>
+     <div class="stat"><small>Low stock items</small><strong id="lowStock">—</strong><em>● Need attention</em></div>
+    </div>
+    <div class="panel"><div class="panel-title"><h3>Recent shipments</h3><button class="small-btn muted-btn" onclick="openApp('shipments')">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Shipment ID</th><th>Customer</th><th>Destination</th><th>ETA</th><th>Status</th></tr></thead><tbody id="overviewRows"></tbody></table></div></div>
+    <div class="two-col"><div class="panel"><div class="panel-title"><h3>Fleet snapshot</h3><button class="small-btn muted-btn" onclick="openApp('tracking')">Open map</button></div><div id="overviewVehicles" class="vehicle-list"></div></div><div class="panel"><div class="panel-title"><h3>Inventory alerts</h3><button class="small-btn muted-btn" onclick="openApp('inventory')">Inventory</button></div><div id="overviewAlerts"></div></div></div>
+   </div>
+   <div id="shipmentsPage" class="hidden">
+    <div class="panel"><div class="panel-title"><h3>Shipment register</h3><div class="toolbar"><input id="shipmentSearch" class="field" placeholder="Search ID, customer, city…" oninput="loadShipments()"><button class="small-btn" onclick="addShipment()">+ New shipment</button></div></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Destination</th><th>ETA</th><th>Status</th><th>Update status</th></tr></thead><tbody id="shipmentRows"></tbody></table></div></div>
+   </div>
+   <div id="trackingPage" class="hidden">
+    <div class="two-col"><div class="panel"><div class="panel-title"><h3>Vehicle locations · Jodhpur region</h3><span class="status In-transit">SIMULATED GPS</span></div><div class="mapbox"><div id="map"></div></div><div class="map-note">Map positions refresh automatically over WebSocket. Demonstration coordinates only — not connected to physical GPS devices.</div></div><div class="panel"><div class="panel-title"><h3>Active vehicles</h3><span class="live-pill">● UPDATING</span></div><div id="trackingVehicles" class="vehicle-list"></div></div></div>
+   </div>
+   <div id="inventoryPage" class="hidden"><div class="panel"><div class="panel-title"><h3>Stock overview</h3><span class="status Healthy">LIVE DATABASE</span></div><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Item</th><th>Warehouse</th><th>Available</th><th>Reorder level</th><th>Health</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div></div>
+   <div id="fleetPage" class="hidden"><div class="panel"><div class="panel-title"><h3>Vehicle & driver register</h3><button class="small-btn muted-btn" onclick="openApp('tracking')">View locations →</button></div><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Driver</th><th>Route</th><th>Status</th></tr></thead><tbody id="fleetRows"></tbody></table></div></div></div>
+  </main>
+ </div>
+</section>
+<div id="toast" class="toast hidden"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id); let map=null,markers={},socket=null,toastTimer;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function showHome(){$('home').classList.remove('hidden');$('application').classList.add('hidden');}
+function openApp(page){$('home').classList.add('hidden');$('application').classList.remove('hidden');document.querySelectorAll('.side-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ const titles={overview:['Operations overview','A live snapshot of your logistics operations.'],shipments:['Shipment management','Create, search and update delivery records.'],tracking:['Live fleet tracking','Monitor the latest vehicle positions and routes.'],inventory:['Inventory management','Stock availability and reorder-level monitoring.'],fleet:['Fleet & drivers','Vehicle assignments and driver information.']};
+ $('pageTitle').textContent=titles[page][0];$('pageDesc').textContent=titles[page][1];
+ ['overview','shipments','tracking','inventory','fleet'].forEach(p=>$(p+'Page').classList.toggle('hidden',p!==page));
+ if(page==='overview')loadOverview();if(page==='shipments')loadShipments();if(page==='inventory')loadInventory();if(page==='fleet')loadFleet();if(page==='tracking'){loadVehicles();setTimeout(initMap,150);connectTracking();}
+ window.scrollTo(0,0);
+}
+async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});if(!r.ok){let d=await r.json().catch(()=>({detail:'Request failed'}));throw Error(d.detail||'Request failed')}return r.json()}
+function status(s){return `<span class="status ${s.replaceAll(' ','-')}">${esc(s)}</span>`}
+async function loadOverview(){try{const [s,v,i,sum]=await Promise.all([api('/api/shipments'),api('/api/vehicles'),api('/api/inventory'),api('/api/summary')]);
+ $('totalShip').textContent=sum.total_shipments;$('transitShip').textContent=sum.in_transit;$('deliveredShip').textContent=sum.delivered;$('lowStock').textContent=sum.low_stock;
+ $('overviewRows').innerHTML=s.slice(0,5).map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.customer)}</td><td>${esc(x.destination)}</td><td>${esc(x.eta)}</td><td>${status(x.status)}</td></tr>`).join('');
+ $('overviewVehicles').innerHTML=v.slice(0,3).map(vehicleCard).join('');$('overviewAlerts').innerHTML=i.filter(x=>x.available<=x.reorder_level).map(x=>`<div class="vehicle"><div><strong>${esc(x.item)}</strong><small>${esc(x.sku)} · ${esc(x.warehouse)}</small></div><span class="status Reorder">${x.available} left</span></div>`).join('')||'<div class="empty">All stock levels healthy.</div>';
+ }catch(e){notify(e.message)}}
+async function loadShipments(){try{let q=$('shipmentSearch')?.value||'';let s=await api('/api/shipments?q='+encodeURIComponent(q));$('shipmentRows').innerHTML=s.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.customer)}</td><td>${esc(x.destination)}</td><td>${esc(x.eta)}</td><td>${status(x.status)}</td><td><select class="field" style="min-width:115px;padding:6px" onchange="changeStatus('${esc(x.id)}',this.value)"><option ${x.status==='In transit'?'selected':''}>In transit</option><option ${x.status==='Delivered'?'selected':''}>Delivered</option><option ${x.status==='Delayed'?'selected':''}>Delayed</option></select></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No matching shipments.</td></tr>'}catch(e){notify(e.message)}}
+async function addShipment(){let customer=prompt('Customer / company name:');if(!customer)return;let destination=prompt('Destination city:');if(!destination)return;let eta=prompt('Estimated delivery (e.g. Today, 6:00 PM):','Tomorrow, 10:00 AM');if(!eta)return;try{let x=await api('/api/shipments',{method:'POST',body:JSON.stringify({customer,destination,eta})});notify('Shipment '+x.id+' created');loadShipments()}catch(e){notify(e.message)}}
+async function changeStatus(id,statusValue){try{await api('/api/shipments/'+id,{method:'PATCH',body:JSON.stringify({status:statusValue})});notify('Shipment status updated');loadShipments()}catch(e){notify(e.message)}}
+async function loadInventory(){try{let a=await api('/api/inventory');$('inventoryRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.sku)}</b></td><td>${esc(x.item)}</td><td>${esc(x.warehouse)}</td><td>${x.available}</td><td>${x.reorder_level}</td><td>${status(x.health)}</td></tr>`).join('')}catch(e){notify(e.message)}}
+function vehicleCard(v){return `<div class="vehicle"><div><strong>${esc(v.vehicle_no)}</strong><small>${esc(v.driver)} · ${esc(v.route)}</small></div>${status(v.status)}</div>`}
+async function loadVehicles(){try{let v=await api('/api/vehicles');$('trackingVehicles').innerHTML=v.map(vehicleCard).join('')}catch(e){notify(e.message)}}
+async function loadFleet(){try{let v=await api('/api/vehicles');$('fleetRows').innerHTML=v.map(x=>`<tr><td><b>${esc(x.vehicle_no)}</b></td><td>${esc(x.driver)}</td><td>${esc(x.route)}</td><td>${status(x.status)}</td></tr>`).join('')}catch(e){notify(e.message)}}
+function initMap(){if(map||!$('map')||!window.L)return;map=L.map('map').setView([26.238,73.015],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap'}).addTo(map);loadVehicles().then(async()=>{let v=await api('/api/vehicles');v.forEach(x=>{markers[x.vehicle_no]=L.marker([x.latitude,x.longitude]).addTo(map).bindPopup(`<b>${esc(x.vehicle_no)}</b><br>${esc(x.driver)}<br>${esc(x.route)}`)});map.invalidateSize()}).catch(()=>{});}
+function connectTracking(){if(socket&&socket.readyState<2)return;let proto=location.protocol==='https:'?'wss':'ws';socket=new WebSocket(`${proto}://${location.host}/ws/tracking`);socket.onmessage=e=>{let data=JSON.parse(e.data);if(!data.vehicles)return;$('trackingVehicles').innerHTML=data.vehicles.map(vehicleCard).join('');data.vehicles.forEach(v=>{if(markers[v.vehicle_no])markers[v.vehicle_no].setLatLng([v.latitude,v.longitude])});};socket.onclose=()=>{socket=null;setTimeout(()=>{if(!$('trackingPage').classList.contains('hidden'))connectTracking()},2500)};}
+async function boot(){try{await api('/api/health');loadOverview()}catch(e){notify('Backend not connected. Start the application using run_windows.bat.')}}
+boot();
+</script>
+</body></html>
